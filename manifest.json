@@ -1,1 +1,17 @@
-{"name":"RAI PAD STATION PRO","short_name":"RAI PAD PRO","start_url":"./","display":"standalone","background_color":"#101318","theme_color":"#101318","orientation":"portrait"}
+{
+  "id": "/",
+  "name": "RAI PAD STATION PRO",
+  "short_name": "RAI PAD PRO",
+  "description": "Pads et loops raï : 9 pads, 3 banques, 16 loops synchronisées.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#101318",
+  "theme_color": "#101318",
+  "orientation": "portrait",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

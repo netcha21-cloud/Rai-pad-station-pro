@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Télécharger RAI PAD STATION PRO</title>
+<meta name="description" content="Installez RAI PAD STATION PRO sur votre téléphone ou votre ordinateur : 9 pads, 3 banques et 16 loops.">
+<meta property="og:title" content="Télécharger RAI PAD STATION PRO"><meta property="og:description" content="9 pads, 3 banques et 16 loops. Gratuit, fonctionne hors ligne.">
+<meta name="theme-color" content="#101318"><link rel="manifest" href="/manifest.json" crossorigin="use-credentials"><link rel="icon" href="/icons/icon-192.png"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="RAI PAD PRO">
+<style>
+:root{--red:#e33c36;--lime:#c8ef43;--line:#3b424d;--muted:#aeb7c2}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;padding:12px;min-height:100vh;background:radial-gradient(circle at 50% 0,#303640,#0d0f13 65%) #0d0f13;color:#eef1f5;font-family:Arial,sans-serif;line-height:1.5}
+main{max-width:560px;margin:auto;padding:22px 18px;background:#171b21;border:2px solid var(--line);border-radius:22px;box-shadow:0 18px 50px #000b}
+.app{display:flex;gap:16px;align-items:center;margin-bottom:22px}.app img{width:88px;height:88px;border-radius:20px;border:1px solid var(--line)}
+h1{margin:0;font-size:22px;line-height:1.2;font-weight:900;letter-spacing:1px}h1 b{color:var(--red)}.app p{margin:6px 0 0;font-size:14px;color:var(--muted)}
+.btn{display:block;width:100%;padding:15px;border:1px solid #566171;border-radius:9px;background:#303844;color:#fff;font:bold 16px Arial,sans-serif;text-align:center;text-decoration:none;cursor:pointer}
+.btn.main{background:var(--lime);border-color:var(--lime);color:#101318}.btn:active{transform:translateY(2px)}.btn+.btn{margin-top:10px}
+.btn:focus-visible,summary:focus-visible{outline:2px solid #4bc8e8;outline-offset:2px}
+section{margin-top:24px;padding-top:20px;border-top:1px solid var(--line)}h2{margin:0 0 8px;font-size:16px}section p{margin:0 0 14px;font-size:14px;color:var(--muted)}
+details{border:1px solid var(--line);border-radius:9px;margin-top:8px;background:#20252d}summary{padding:12px 14px;font-weight:bold;font-size:14px;cursor:pointer}ol{margin:0;padding:0 16px 14px 34px;font-size:14px;color:#d5dbe3}li{margin-top:5px}
+#link{display:block;padding:12px;margin-bottom:10px;background:#080b0e;border:1px solid var(--line);border-radius:9px;color:var(--lime);font:14px monospace;overflow-wrap:anywhere;user-select:all}
+#status{margin:10px 0 0;min-height:21px;color:var(--lime)}
+</style></head>
+<body><main>
+<div class="app"><img src="/icons/icon-192.png" alt=""><div><h1>RAI <b>PAD</b> STATION PRO</h1><p>9 pads, 3 banques, 16 loops. Fonctionne sans internet une fois installée.</p></div></div>
+<button class="btn main" id="install" hidden>Installer l’application</button>
+<a class="btn" href="/">Ouvrir sans installer</a>
+<section><h2>Installer sur votre appareil</h2><p>Ouvrez cette page dans Chrome ou Safari, pas dans WhatsApp ou Facebook.</p>
+<details id="android"><summary>Android</summary><ol><li>Ouvrez le menu ⋮ de Chrome.</li><li>Touchez « Ajouter à l’écran d’accueil », puis « Installer ».</li></ol></details>
+<details id="ios"><summary>iPhone et iPad</summary><ol><li>Dans Safari, touchez le bouton Partager.</li><li>Choisissez « Sur l’écran d’accueil », puis « Ajouter ».</li></ol></details>
+<details id="desktop"><summary>Ordinateur</summary><ol><li>Dans Chrome ou Edge, cliquez sur l’icône d’installation à droite de la barre d’adresse.</li><li>Confirmez avec « Installer ».</li></ol></details></section>
+<section><h2>Télécharger le fichier</h2><p>L’application complète dans un seul fichier de 2,7 Mo, loops comprises. Sur ordinateur, double-cliquez dessus pour l’ouvrir. Sur iPhone, utilisez plutôt l’installation ci-dessus.</p>
+<a class="btn" href="/RAI-PAD-STATION-PRO.html" download>Télécharger le fichier</a></section>
+<section><h2>Partager le lien</h2><span id="link"></span><button class="btn" id="share">Copier le lien</button><p id="status" role="status"></p></section>
+</main>
+<script>
+const $=id=>document.getElementById(id),url=location.origin+"/telecharger",ua=navigator.userAgent;
+$("link").textContent=url;
+$(/android/i.test(ua)?"android":/iphone|ipad/i.test(ua)||(/mac/i.test(ua)&&navigator.maxTouchPoints>1)?"ios":"desktop").open=true;
+let prompt=null;
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();prompt=e;$("install").hidden=false});
+$("install").onclick=async()=>{if(!prompt)return;prompt.prompt();await prompt.userChoice;prompt=null;$("install").hidden=true};
+if(navigator.share)$("share").textContent="Partager le lien";
+$("share").onclick=async()=>{try{if(navigator.share)await navigator.share({title:"RAI PAD STATION PRO",url});else{await navigator.clipboard.writeText(url);$("status").textContent="Lien copié."}}catch(e){if(e.name!=="AbortError")$("status").textContent="Copie impossible. Sélectionnez le lien ci-dessus."}};
+if("serviceWorker"in navigator)navigator.serviceWorker.register("/sw.js").catch(()=>{});
+</script></body></html>
