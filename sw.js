@@ -1,5 +1,5 @@
-const C = "rai-pad-v3";
-const LOOPS = Array.from({ length: 16 }, (_, i) => `./loops/pad_${String(i + 1).padStart(2, "0")}.mp3`);
+const C = "rai-pad-pro3-v4";
+const LOOPS = Array.from({ length: 9 }, (_, i) => `./loops/pad_${String(i + 1).padStart(2, "0")}.mp3`);
 const ASSETS = ["./", "./manifest.json", "./icons/icon-192.png", "./icons/icon-512.png", ...LOOPS];
 
 self.addEventListener("install", (e) => {

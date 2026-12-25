@@ -2,7 +2,7 @@
 <html lang="ar">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#101318"><link rel="manifest" href="manifest.json" crossorigin="use-credentials"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="RAI PAD PRO"><title>RAI PAD STATION PRO</title>
+<meta name="theme-color" content="#101318"><link rel="manifest" href="manifest.json" crossorigin="use-credentials"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="netcha21"><title>netcha21</title>
 <style>
 :root{--bg:#101318;--panel:#1b2028;--red:#e33c36;--lime:#c8ef43;--cyan:#4bc8e8;--gold:#e5a348}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;padding:12px;background:radial-gradient(circle at 50% 0,#303640,#0d0f13 65%);color:#eef1f5;font-family:Arial,sans-serif}
@@ -20,7 +20,7 @@ input[type=range]{width:100%;accent-color:var(--lime)}.volrow{display:flex;justi
 .note{font-size:10px;color:#9da7b4;line-height:1.5;margin-top:8px}.bottom{display:flex;justify-content:space-between;align-items:center;margin-top:13px;font-size:9px;color:#9da7b4}
 .rec{background:#b52f2a;color:#fff;border:0;border-radius:6px;padding:9px 13px;font-weight:bold}
 .loops{margin-top:18px}.loophead{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:9px}.loophead .tooltitle{margin:0}
-.loopbar{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:10px}.loopgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.loopbar{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:10px}.loopgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
 .loop{position:relative;overflow:hidden;min-height:62px;padding:8px 4px 12px;border-radius:9px;border:2px solid #4a515c;background:linear-gradient(145deg,#39414d,#1b2028);box-shadow:0 4px 0 #090b0e,inset 0 1px #fff2;color:#fff;touch-action:manipulation;user-select:none;-webkit-user-select:none}
 .loop b{display:block;font-size:17px;font-weight:900}.loop span{display:block;font-size:9px;color:#aab2bd;margin-top:3px}.loop i{position:absolute;left:0;bottom:0;width:100%;height:4px;background:var(--gold);transform:scaleX(0);transform-origin:left}
 .loop.on{border-color:var(--gold);box-shadow:0 1px 0 #090b0e,inset 0 0 22px #e5a34866;transform:translateY(3px)}.loop.on b{color:var(--gold)}.loop.loading{opacity:.55}.loop.failed{border-color:var(--red)}
@@ -29,21 +29,20 @@ input[type=range]{width:100%;accent-color:var(--lime)}.volrow{display:flex;justi
 @media(min-width:600px){body{padding:24px}.device{padding:22px}.padgrid{gap:13px}.pad{aspect-ratio:1.35}}
 </style></head>
 <body><main class="device">
-<header class="top"><div class="logo">RAI <b>PAD</b> STATION PRO</div><div class="tiny">LIVE SAMPLER • 9 PADS • 16 LOOPS</div></header>
+<header class="top"><div class="logo">RAI <b>PAD</b> STATION PRO</div><div class="tiny">LIVE SAMPLER • 9 PADS • 9 LOOPS</div></header>
 <section class="screen"><div class="screenline"><span>PERFORMANCE MODE</span><span>● READY</span></div><div class="kit" id="kitname">BANK 01 — RAI ALGÉRIEN</div><div class="readout"><span id="last">PAD: —</span><span id="bpm">120 BPM</span><span id="samplecount">0 SAMPLES</span></div></section>
 <nav class="tabs"><button class="tab active" onclick="setBank(0)">RAI ALGÉRIEN</button><button class="tab" onclick="setBank(1)">RAI MAROCAIN</button><button class="tab" onclick="setBank(2)">RAI MODERNE</button></nav>
 <section class="controls"><button class="ctrl" onclick="tapTempo()">TAP TEMPO<small id="tap">120 BPM</small></button><button class="ctrl" onclick="changeBpm(-1)">BPM −<small>DOWN</small></button><button class="ctrl" onclick="changeBpm(1)">BPM +<small>UP</small></button><button class="ctrl" onclick="stopAll()">STOP ALL<small>CUT AUDIO</small></button></section>
 <section class="padgrid" id="pads"></section>
-<section class="loops"><div class="loophead"><div class="tooltitle">HAMZA PIA PAD — 16 LOOPS</div><span class="tiny" id="loopstate">LOADING…</span></div>
-<div class="loopbar"><button class="ctrl" id="loopmode" onclick="toggleLoopMode()">SOLO<small>1 LOOP</small></button><button class="ctrl" onclick="originalTempo()">ORIGINAL<small>TEMPO</small></button><button class="ctrl" onclick="stopLoops()">STOP LOOPS<small>PADS STAY ON</small></button></div>
+<section class="loops"><div class="loophead"><div class="tooltitle">RAI PAD — 9 LOOPS</div><span class="tiny" id="loopstate">LOADING…</span></div>
+<div class="loopbar"><button class="ctrl" onclick="playAllLoops()">PLAY ALL<small>9 LOOPS</small></button><button class="ctrl" id="loopmode" onclick="toggleLoopMode()">SOLO<small>1 LOOP</small></button><button class="ctrl" onclick="originalTempo()">ORIGINAL<small>TEMPO</small></button><button class="ctrl" id="barsync" onclick="toggleBarSync()">BAR SYNC<small>ON</small></button><button class="ctrl" onclick="stopLoops()">STOP LOOPS<small>PADS STAY ON</small></button></div>
 <div class="loopgrid" id="loops"></div>
-<div class="volrow"><span>LOOP VOLUME</span><span id="loopvoltxt">80%</span></div><input id="loopvolume" aria-label="Loop volume" type="range" min="0" max="100" value="80" oninput="setLoopVolume(this.value)">
-<div class="note" dir="rtl">اضغط على Loop لتشغيله واضغط مرة أخرى لإيقافه. SOLO: لوب واحد فقط، MIX: عدة لوبات معاً ومتزامنة. أزرار BPM و TAP TEMPO تغيّر سرعة اللوبات.</div></section>
+<div class="note" dir="rtl">اضغط على Loop لتشغيله واضغط مرة أخرى لإيقافه. SOLO: لوب واحد فقط، MIX: عدة لوبات معاً. لكل خانة تحميل WAV/MP3 وصوت مستقل. PLAY ALL يشغّل التسعة معاً، وBAR SYNC يزامن على بداية المازورة.</div></section>
 <section class="tools"><div class="tooltitle">PAD EDIT / IMPORT SAMPLE</div><div class="toolrow"><select id="padselect" aria-label="اختيار Pad"></select><label class="filelabel">＋ تحميل WAV / MP3<input id="file" type="file" accept="audio/wav,audio/mpeg,audio/mp3,audio/*"></label><button onclick="clearSample()">إزالة العينة</button></div><div class="note" id="sampleinfo">اختر Pad ثم حمّل ملف WAV أو MP3 من جهازك. سيتم تشغيل عينتك بدل الصوت التجريبي لذلك الـPad.</div>
 <div class="volrow"><span>MASTER VOLUME</span><span id="voltxt">80%</span></div><input id="volume" type="range" min="0" max="100" value="80" oninput="setVolume(this.value)">
 <div class="note">الأصوات المدمجة هنا إيقاعات إلكترونية تجريبية مولّدة داخل التطبيق، وليست تسجيلات تجارية أو عينات أصلية لفنانين.</div></section>
 <a class="getapp" href="/telecharger">⬇ TÉLÉCHARGER L’APP · تحميل التطبيق</a>
-<footer class="bottom"><span>TOUCH TO PLAY • IMPORT YOUR OWN SAMPLES</span><button class="rec" id="rec" onclick="toggleRecord()">● REC LOG</button><span>V3.0</span></footer>
+<footer class="bottom"><span>TOUCH TO PLAY • IMPORT YOUR OWN SAMPLES</span><button class="rec" id="rec" onclick="toggleRecord()">● REC LOG</button><span>RAI PAD STATION PRO 3</span></footer>
 </main>
 <script>
 const kits=[
@@ -72,12 +71,11 @@ function stopAll(){stopLoops();if(audioCtx){audioCtx.close();audioCtx=null}docum
 function toggleRecord(){recording=!recording;let b=document.getElementById("rec");b.textContent=recording?"■ FINISH / EXPORT":"● REC LOG";if(!recording){let blob=new Blob([JSON.stringify({bpm:Math.round(bpm),events:log},null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="rai-pad-session.json";a.click()}}
 
 // --- Loops: every loop follows one beat clock, so they stay locked together at any BPM.
-const loops=[[8,96],...Array(11).fill([4,93.75]),[4,98],[8,92],[8,93.75],[4,93.75]].map(([beats,tempo],i)=>({id:String(i+1).padStart(2,"0"),beats,tempo,buffer:null,loading:null,failed:false,waiting:false,voice:null}));
-let clock=null,loopBus=null,loopVolume=.8,loopMix=false,bpmChosen=false,ticking=false;
+const loops=[[8,96],[4,93.75],[4,93.75],[4,93.75],[4,93.75],[4,93.75],[4,93.75],[4,98],[8,92]].map(([beats,tempo],i)=>({id:String(i+1).padStart(2,"0"),beats,tempo,buffer:null,loading:null,failed:false,waiting:false,voice:null,level:.8,custom:false}));
+let clock=null,loopBus=null,loopMix=true,bpmChosen=false,ticking=false,barSync=true;
 const beatAt=t=>clock.beat+(t-clock.t)*bpm/60,timeOf=beat=>clock.t+(beat-clock.beat)*60/bpm;
-function bus(ctx){if(!loopBus||loopBus.context!==ctx){loopBus=ctx.createGain();loopBus.gain.value=volume*loopVolume;loopBus.connect(ctx.destination)}return loopBus}
-function updateLoopVolume(){if(loopBus)loopBus.gain.value=volume*loopVolume}
-function setLoopVolume(v){loopVolume=v/100;document.getElementById("loopvoltxt").textContent=v+"%";updateLoopVolume()}
+function bus(ctx){if(!loopBus||loopBus.context!==ctx){loopBus=ctx.createGain();loopBus.gain.value=volume;loopBus.connect(ctx.destination)}return loopBus}
+function updateLoopVolume(){if(loopBus)loopBus.gain.value=volume}
 async function loopBytes(l){
   // The offline single-file version carries the loops inside the page.
   if(window.LOOP_DATA)return Uint8Array.from(atob(window.LOOP_DATA[l.id]),c=>c.charCodeAt(0)).buffer;
@@ -87,7 +85,7 @@ function startVoice(l,beat){let ctx=audio(),src=ctx.createBufferSource(),g=ctx.c
   src.buffer=l.buffer;src.loop=true;
   // MP3 encoding leaves a few ms of padding at the end: cut the loop on the beat grid.
   src.loopEnd=Math.min(l.buffer.duration,l.beats*60/l.tempo);let native=l.beats*60/src.loopEnd;
-  src.playbackRate.value=bpm/native;src.connect(g);g.connect(bus(ctx));src.start(at,(beat%l.beats)*60/native);l.voice={src,g,beat,at,native}}
+  src.playbackRate.value=bpm/native;src.connect(g);g.gain.value=l.level;g.connect(bus(ctx));src.start(at,(beat%l.beats)*60/native);l.voice={src,g,beat,at,native}}
 function stopVoice(l,at){let v=l.voice;l.voice=null;if(!v)return;if(at===undefined){at=v.src.context.currentTime;v.g.gain.setValueAtTime(1,at);v.g.gain.linearRampToValueAtTime(0,at+.015);at+=.015}v.src.stop(at)}
 function setBpm(n,chosen=true){n=Math.max(40,Math.min(240,n));bpmChosen=chosen;
   if(clock&&audioCtx){let now=audioCtx.currentTime;clock={beat:beatAt(now),t:now};bpm=n;
@@ -96,19 +94,21 @@ function setBpm(n,chosen=true){n=Math.max(40,Math.min(240,n));bpmChosen=chosen;
 async function toggleLoop(i){let l=loops[i];audio();if(l.waiting){l.waiting=false;return renderLoops()}if(l.voice){stopVoice(l);logLoop(l,"stop");return renderLoops()}
   if(!l.buffer){l.waiting=true;let p=loadLoop(l);renderLoops();await p;if(!l.waiting)return;l.waiting=false;if(!l.buffer)return renderLoops()}
   let now=audio().currentTime,beat=0;
-  if(loops.some(x=>x.voice))beat=Math.max(0,Math.ceil(beatAt(now+.03)));
+  if(loops.some(x=>x.voice))beat=barSync?Math.ceil(beatAt(now+.03)/4)*4:Math.ceil(beatAt(now+.03));
   else{clock=null;if(!bpmChosen)setBpm(l.tempo,false);clock={beat:0,t:now+.02}}
   if(!loopMix)loops.forEach(x=>{if(x.voice)stopVoice(x,timeOf(beat))});
   startVoice(l,beat);logLoop(l,"start");document.getElementById("last").textContent="LOOP: "+l.id;renderLoops();if(!ticking){ticking=true;requestAnimationFrame(tick)}}
 function logLoop(l,action){if(recording)log.push({loop:Number(l.id),action,at:new Date().toISOString()})}
 function stopLoops(){loops.forEach(l=>{l.waiting=false;if(l.voice){stopVoice(l);logLoop(l,"stop")}});clock=null;renderLoops()}
-function toggleLoopMode(){loopMix=!loopMix;document.getElementById("loopmode").innerHTML=loopMix?"MIX<small>LAYER LOOPS</small>":"SOLO<small>1 LOOP</small>";
-  if(!loopMix)loops.filter(l=>l.voice).slice(0,-1).forEach(l=>{stopVoice(l);logLoop(l,"stop")});renderLoops()}
+function toggleLoopMode(){loopMix=!loopMix;document.getElementById("loopmode").innerHTML=loopMix?"MIX<small>LAYER LOOPS</small>":"SOLO<small>1 LOOP</small>";if(!loopMix)loops.filter(l=>l.voice).slice(0,-1).forEach(l=>{stopVoice(l);logLoop(l,"stop")});renderLoops()}
+function toggleBarSync(){barSync=!barSync;document.getElementById("barsync").innerHTML=barSync?"BAR SYNC<small>ON</small>":"BAR SYNC<small>OFF</small>"}
+async function playAllLoops(){audio();const pending=loops.filter(l=>!l.buffer).map(l=>loadLoop(l));await Promise.all(pending);const ready=loops.filter(l=>l.buffer);if(!ready.length)return;const now=audio().currentTime;if(!clock||!loops.some(l=>l.voice)){clock={beat:0,t:now+.06};if(!bpmChosen)setBpm(ready[0].tempo,false)}const beat=barSync?Math.ceil(beatAt(now+.08)/4)*4:Math.ceil(beatAt(now+.08));if(!loops.some(l=>l.voice)){clock={beat,t:now+.08}}if(!loopMix){loopMix=true;document.getElementById("loopmode").innerHTML="MIX<small>LAYER LOOPS</small>"}ready.forEach(l=>{if(l.voice)stopVoice(l,timeOf(beat));startVoice(l,beat);logLoop(l,"start")});renderLoops();if(!ticking){ticking=true;requestAnimationFrame(tick)}}
+function setIndividualLoopVolume(i,v){const l=loops[i];l.level=Number(v)/100;if(l.voice)l.voice.g.gain.setTargetAtTime(l.level,audio().currentTime,.01);loopEls[i].querySelector(".loopvoltxt").textContent=v+"%"}
 function originalTempo(){let l=loops.find(l=>l.voice);if(l)setBpm(l.tempo,false);else bpmChosen=false}
 function tick(){let on=false;loops.forEach((l,i)=>{let v=l.voice,p=0;if(v&&clock){on=true;let b=beatAt(audioCtx.currentTime);p=b<v.beat?0:(b%l.beats)/l.beats}loopEls[i].querySelector("i").style.transform=`scaleX(${p})`});ticking=on;if(on)requestAnimationFrame(tick)}
-const loopEls=loops.map((l,i)=>{let b=document.createElement("button");b.innerHTML=`<b>${l.id}</b><span></span><i></i>`;b.onclick=()=>toggleLoop(i);document.getElementById("loops").appendChild(b);return b});
-function renderLoops(){loops.forEach((l,i)=>{let b=loopEls[i],on=!!l.voice||l.waiting;b.className="loop"+(on?" on":"")+(l.failed?" failed":l.buffer?"":" loading");b.setAttribute("aria-pressed",on);b.setAttribute("aria-label","Loop "+l.id);b.querySelector("span").textContent=l.failed?"RETRY":l.buffer?Math.round(l.tempo)+" BPM":"…"});
-  let ready=loops.filter(l=>l.buffer).length,failed=loops.some(l=>l.failed);document.getElementById("loopstate").textContent=ready===loops.length?"● READY":failed?ready+"/16 — TAP TO RETRY":"LOADING "+ready+"/16"}
+const loopEls=loops.map((l,i)=>{let card=document.createElement("div");card.className="loopcard";card.style.cssText="display:flex;flex-direction:column;gap:5px;min-width:0";let b=document.createElement("button");b.className="loop";b.innerHTML=`<b>${l.id}</b><span></span><i></i>`;b.onclick=()=>toggleLoop(i);let label=document.createElement("label");label.className="filelabel";label.style.cssText="display:block;text-align:center;padding:6px 2px;font-size:9px";label.textContent="＋ WAV / MP3";let file=document.createElement("input");file.type="file";file.accept="audio/*,.wav,.mp3";file.style.display="none";file.addEventListener("change",async e=>{const f=e.target.files[0];if(!f)return;try{const decoded=await audio().decodeAudioData(await f.arrayBuffer());if(l.voice)stopVoice(l);l.buffer=decoded;l.custom=true;l.failed=false;card.querySelector(".loopfileinfo").textContent=f.name.slice(0,16);renderLoops()}catch(err){l.failed=true;renderLoops()}e.target.value=""});label.appendChild(file);let info=document.createElement("span");info.className="loopfileinfo";info.style.cssText="font-size:8px;color:#aab2bd;text-align:center;overflow:hidden";info.textContent="Original";let vol=document.createElement("input");vol.type="range";vol.min="0";vol.max="100";vol.value="80";vol.setAttribute("aria-label","Loop "+l.id+" volume");vol.addEventListener("input",()=>setIndividualLoopVolume(i,vol.value));let vtxt=document.createElement("span");vtxt.className="loopvoltxt";vtxt.style.cssText="font-size:8px;text-align:center;color:#aab2bd";vtxt.textContent="80%";card.append(b,label,info,vol,vtxt);document.getElementById("loops").appendChild(card);return card});
+function renderLoops(){loops.forEach((l,i)=>{let b=loopEls[i].querySelector(".loop"),on=!!l.voice||l.waiting;b.className="loop"+(on?" on":"")+(l.failed?" failed":l.buffer?"":" loading");b.setAttribute("aria-pressed",on);b.setAttribute("aria-label","Loop "+l.id);b.querySelector("span").textContent=l.failed?"RETRY":l.buffer?Math.round(l.tempo)+" BPM":"…";});
+let ready=loops.filter(l=>l.buffer).length,failed=loops.some(l=>l.failed);document.getElementById("loopstate").textContent=ready===9?"● READY":failed?ready+"/9 — TAP TO RETRY":"LOADING "+ready+"/9"}
 renderLoops();loops.forEach(loadLoop);
 if(window.LOOP_DATA)document.querySelector(".getapp").remove();
 render();showBpm();if("serviceWorker"in navigator)navigator.serviceWorker.register("./sw.js").catch(()=>{});

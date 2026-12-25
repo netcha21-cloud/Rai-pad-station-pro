@@ -1,4 +1,4 @@
-// Builds the downloadable version of the app: index.html with the 16 loops embedded,
+// Builds the downloadable version of the app: index.html with the 9 loops embedded,
 // so one file works without internet. Usage: node scripts/build-offline.mjs [output]
 import { readFileSync, readdirSync, writeFileSync } from "node:fs";
 
@@ -8,7 +8,7 @@ const read = (path, encoding) => readFileSync(new URL(path, root), encoding);
 const loops = {};
 for (const file of readdirSync(new URL("loops/", root))) {
   const id = file.match(/^pad_(\d+)\.mp3$/)?.[1];
-  if (id) loops[id] = read(`loops/${file}`, "base64");
+  if (id && Number(id) <= 9) loops[id] = read(`loops/${file}`, "base64");
 }
 
 const icon = `data:image/png;base64,${read("icons/icon-192.png", "base64")}`;
