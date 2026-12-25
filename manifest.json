@@ -1,8 +1,8 @@
 {
   "id": "/",
-  "name": "RAI PAD STATION PRO",
-  "short_name": "RAI PAD PRO",
-  "description": "Pads et loops raï : 9 pads, 3 banques, 16 loops synchronisées.",
+  "name": "netcha21",
+  "short_name": "netcha21",
+  "description": "Pads et loops raï : 9 pads, 3 banques, 9 loops synchronisées.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
