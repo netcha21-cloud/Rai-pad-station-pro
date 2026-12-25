@@ -1,0 +1,10 @@
+"$schema" = "https://open-api.netlify.com/netlify.schema.json"
+
+[build]
+  publish = "."
+  command = "node scripts/build-offline.mjs"
+
+[[headers]]
+  for = "/RAI-PAD-STATION-PRO.html"
+  [headers.values]
+    Content-Disposition = 'attachment; filename="RAI-PAD-STATION-PRO.html"'
